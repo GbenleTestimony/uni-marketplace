@@ -1,0 +1,42 @@
+services:
+  # ---------- API ----------
+  - type: web
+    name: market-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install && npm run build   # compiles TypeScript to dist/
+    startCommand: node dist/index.js
+    buildFilter:
+      paths:
+        - server/**
+      ignoredPaths:
+        - "**/*.md"
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MONGODB_URI
+        sync: false            # you type the value in Render's dashboard
+      - key: JWT_SECRET
+        generateValue: true    # Render creates a random secret
+      - key: CORS_ORIGIN
+        sync: false            # your frontend's URL
+
+  # ---------- Frontend ----------
+  - type: web
+    name: market-client
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    buildFilter:
+      paths:
+        - client/**
+      ignoredPaths:
+        - "**/*.md"
+    envVars:
+      - key: VITE_API_URL
+        sync: false            # your API's URL
+    routes:
+      - type: rewrite          # lets React Router handle URLs like /product/12
+        source: /*
+        destination: /index.html
