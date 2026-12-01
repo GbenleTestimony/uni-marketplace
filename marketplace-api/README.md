@@ -87,3 +87,5 @@ curl "http://localhost:4000/api/listings?category=mattresses-beds"
 
 Email verification, password reset, admin moderation endpoints, tests,
 image upload handling.
+---
+**Forget all the bullshi above: This is the folder structure before typescript migration**
